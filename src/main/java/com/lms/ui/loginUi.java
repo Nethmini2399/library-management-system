@@ -1,5 +1,7 @@
 package com.lms.ui;
 
+import com.lms.model.User;
+import com.lms.model.Userverify;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -42,8 +44,44 @@ public class loginUi extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
 
-                username.setText("");
-                password.setText("");
+                User user = new User();
+                user.setU_id(username.getText());
+                user.setU_password(password.getText());
+
+
+                if(username.getText().equals("")||password.getText().equals("")){
+                    JOptionPane.showMessageDialog(null,"Please enter username and password");
+
+                }else if(new Userverify().Userverify(user.getU_id(),user.getU_password())){
+
+                    String pre=user.getU_id().substring(0,2);
+
+                    switch (pre){
+                        case "AD":
+                            new adminUi();
+                            dispose();
+                            break;
+
+                        case "LB":
+                            new librarianUi();
+                            dispose();
+                            break;
+
+                        case "ME":
+                            new memberUi();
+                            dispose();
+                            break;
+
+                        default:
+                            JOptionPane.showMessageDialog(null,"Invalid username");
+
+                    }
+
+                }
+                else{
+                        JOptionPane.showMessageDialog(null,"Username and password are doesn't match");
+                    }
+
             }
         });
 
